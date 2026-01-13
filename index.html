@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUFUS Optimizer | Windows Gaming Boost</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --secondary: #ff00ff;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --text: #ffffff;
+            --text-muted: #888899;
+            --success: #00ff88;
+            --accent: #ffcc00;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        /* NAVBAR */
+        nav {
+            background: rgba(10, 10, 15, 0.95);
+            padding: 20px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* HERO */
+        .hero {
+            padding: 150px 20px 100px;
+            text-align: center;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .stat-label { color: var(--text-muted); }
+        
+        /* BUTTONS */
+        .buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 40px 0; }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 40px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .trust {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+        
+        .trust span { display: flex; align-items: center; gap: 8px; }
+        .trust i { color: var(--success); }
+        
+        /* SECTIONS */
+        section { padding: 80px 20px; }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        /* FEATURES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px; height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .feature-card p { color: var(--text-muted); }
+        
+        /* MODES */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .mode-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .mode-num {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+        
+        .mode-card h3 { margin-bottom: 5px; }
+        .mode-card p { color: var(--text-muted); font-size: 0.95rem; }
+        .mode-time { color: var(--primary); font-size: 0.85rem; }
+        
+        /* DOWNLOAD */
+        .download-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+        }
+        
+        .download-box h3 { font-size: 1.5rem; margin-bottom: 20px; }
+        
+        .file-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .step {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .step-num {
+            width: 35px; height: 35px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 900;
+            color: var(--bg-dark);
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .faq-q {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-q:hover { background: rgba(255,255,255,0.02); }
+        
+        .faq-a {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            color: var(--text-muted);
+        }
+        
+        .faq-item.active .faq-a {
+            padding: 0 20px 20px;
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-q i { transform: rotate(180deg); }
+        
+        /* FOOTER */
+        footer {
+            background: #050508;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        footer p { color: var(--text-muted); margin-bottom: 10px; }
+        .disclaimer { font-size: 0.85rem; opacity: 0.6; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .stats-row { gap: 20px; }
+            .trust { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-bolt"></i> RUFUS</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#modes">Modi</a></li>
+                <li><a href="#download">Download</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="badge">⚡ v1001 ULTRA NETWORK</div>
+        <h1>RUFUS OPTIMIZER</h1>
+        <p class="tagline">Windows Gaming & Performance Boost</p>
+        
+        <div class="stats-row">
+            <div class="stat">
+                <div class="stat-value">+30%</div>
+                <div class="stat-label">FPS</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">-50%</div>
+                <div class="stat-label">Ping</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">10+ GB</div>
+                <div class="stat-label">Liberati</div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <a href="#download" class="btn btn-primary">
+                <i class="fas fa-download"></i> Download Gratis
+            </a>
+            <a href="#features" class="btn btn-secondary">
+                <i class="fas fa-info-circle"></i> Scopri di più
+            </a>
+        </div>
+        
+        <div class="trust">
+            <span><i class="fas fa-shield-alt"></i> 100% Sicuro</span>
+            <span><i class="fas fa-check-circle"></i> Open Source</span>
+            <span><i class="fas fa-heart"></i> Login Preservati</span>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">⚡ Features Principali</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>Gaming Boost</h3>
+                    <p>GPU Priority MAX, HPET OFF, Input Lag Fix, Xbox DVR disabilitato</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Network Ultra</h3>
+                    <p>DNS 1.1.1.1, DSCP Gaming, Nagle OFF, TCP/UDP ottimizzati</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-broom"></i></div>
+                    <h3>Deep Clean</h3>
+                    <p>Pulizia cache sistema, browser, giochi, GPU. Libera GB di spazio</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Privacy Mode</h3>
+                    <p>Telemetria OFF, Cortana disabilitata, tracking bloccato</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Login Preservati</h3>
+                    <p>Steam, Epic, Discord, Roblox, browser - tutti i login restano!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-store"></i></div>
+                    <h3>Store & Update OK</h3>
+                    <p>Microsoft Store funzionante, Windows Update attivo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODES -->
+    <section id="modes" style="background: rgba(0,240,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">🎮 Modalità Disponibili</h2>
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <div class="mode-num">1</div>
+                    <div>
+                        <h3>Quick Clean</h3>
+                        <p>Pulizia rapida: temp, cache, cestino</p>
+                        <span class="mode-time">~3 minuti</span>
+                    </div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-num">2</div>
+                    <div>
+                        <h3>Standard Clean</h3>
+                        <p>Pulizia completa + ottimizzazioni base</p>
+                        <span class="mode-time">~8 minuti</span>
+                    </div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-num">3</div>
+                    <div>
+                        <h3>Deep Clean</h3>
+                        <p>Pulizia profonda + network avanzato</p>
+                        <span class="mode-time">~12 minuti</span>
+                    </div>
+                </div>
+                <div class="mode-card" style="border-color: var(--accent);">
+                    <div class="mode-num" style="background: var(--accent);">4</div>
+                    <div>
+                        <h3>Perfect Mode ⭐</h3>
+                        <p>TUTTO: pulizia + gaming + network + privacy</p>
+                        <span class="mode-time">~20 minuti • CONSIGLIATO</span>
+                    </div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-num">5</div>
+                    <div>
+                        <h3>Gaming Boost</h3>
+                        <p>Solo ottimizzazioni gaming e network</p>
+                        <span class="mode-time">~10 minuti</span>
+                    </div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-num">6</div>
+                    <div>
+                        <h3>Network Ultra</h3>
+                        <p>DSCP, UDP, Offloading, Winsock</p>
+                        <span class="mode-time">~5 minuti</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section id="download">
+        <div class="container">
+            <h2 class="section-title">📥 Download</h2>
+            <div class="download-box">
+                <h3><i class="fas fa-file-code"></i> RUFUS_v1001_ULTRA.bat</h3>
+                <div class="file-info">
+                    <span><i class="fas fa-weight"></i> 45 KB</span>
+                    <span><i class="fas fa-code-branch"></i> v1001</span>
+                    <span><i class="fas fa-calendar"></i> 2024</span>
+                </div>
+                <a href="RUFUS_v1001.bat" class="btn btn-primary" download>
+                    <i class="fas fa-download"></i> Scarica Ora
+                </a>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <p>Scarica il file</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <p>Click destro → Esegui come amministratore</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <p>Scegli modalità (consigliato: 4)</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <p>Riavvia il PC</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background: rgba(0,240,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">❓ FAQ</h2>
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+                        <span>È sicuro? L'antivirus lo blocca!</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-a">
+                        <p>Sì! Gli antivirus bloccano i file .bat per precauzione, ma il codice è open source e verificabile. Puoi aprirlo con Notepad e leggere ogni comando.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+                        <span>Perderò i miei login su Steam/Epic/Chrome?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-a">
+                        <p>NO! RUFUS pulisce solo cache e file temporanei. Cookie, password e account NON vengono toccati.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+                        <span>Il Microsoft Store smetterà di funzionare?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-a">
+                        <p>No! RUFUS NON disabilita i servizi critici. Store, Update e Xbox funzioneranno normalmente.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+                        <span>Funziona su Windows 7/8?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-a">
+                        <p>RUFUS è ottimizzato per Windows 10 e 11. Su versioni precedenti alcune funzioni potrebbero non funzionare.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><i class="fas fa-bolt"></i> RUFUS Optimizer - Open Source & Free Forever</p>
+        <p class="disclaimer">⚠️ Questo software modifica impostazioni di sistema. Usalo a tuo rischio.</p>
+    </footer>
+</body>
+</html>
